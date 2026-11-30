@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /downloads/repo
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.12.4
+collecting ... collected 6 items
+
+test_live_kuber_demo.py::test_four_prompt_chips_present PASSED           [ 16%]
+test_live_kuber_demo.py::test_food_spend_breakdown_adds_up PASSED        [ 33%]
+test_live_kuber_demo.py::test_gold_order_math_and_disclosures PASSED     [ 50%]
+test_live_kuber_demo.py::test_tax_regime_difference_consistent PASSED    [ 66%]
+test_live_kuber_demo.py::test_emergency_fund_months_consistent PASSED    [ 83%]
+test_live_kuber_demo.py::test_only_one_chip_active_at_a_time PASSED      [100%]
+
+============================== 6 passed in 30.32s ==============================
