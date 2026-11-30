@@ -1,21 +1,22 @@
-# Kuber.AI Deep Think Mode QnA - Selenium (Python) automation
+# Kuber.AI test automation (Python, Selenium, pytest)
 
-Stack: Python 3.10, Selenium 4 (Selenium Manager fetches the driver), pytest, Chrome. (Employer mail of Nov 28 2:04 PM allows any stack, asks to state it and how to run.)
+Stack: Python 3.10, Selenium 4 (Selenium Manager fetches the driver), pytest, Chrome. The employer's Nov 28 2:04 PM note allows any stack.
 
 ## Run
 ```
 pip install -r requirements.txt
-pytest -v                      # runs against the bundled mock app (framework check)
-KUBER_URL="<kuber web chat url>" HEADLESS=0 pytest -v   # real target
+pytest test_live_kuber_demo.py -v     # live checks on the PUBLIC Kuber.AI demo at simplifymoney.in (no sign-in, no transactions)
+pytest test_deep_think_qna.py -v      # Deep Think QnA suite, runs on the bundled mock page by default
+KUBER_URL="<chat url>" HEADLESS=0 pytest test_deep_think_qna.py -v   # point it at a real chat page
 ```
-Selectors, question and the option judged correct are env-configurable in `config.py`
-(`DEEP_TOGGLE_SEL`, `INPUT_SEL`, `SEND_SEL`, `BOT_MSG_SEL`, `OPTION_SEL`, `FEEDBACK_SEL`, `QUESTION`, `CORRECT_OPTION_HINT`).
+Selectors, question and the option judged correct are env-configurable in `config.py`.
 
-## What it covers
-1. Deep Think toggle can be enabled. 2. End to end: enable, ask, answer appears, pick the correct option by judgement (`CORRECT_OPTION_HINT`), feedback says correct. 3. Wrong option is flagged. 4. Empty question sends nothing. 5. Default (toggle off) still answers.
-Failures save a screenshot to `logs/`. Layout is flat: tests, page object and mock page sit in the repo root.
+## Suites
+1. `test_live_kuber_demo.py` (6 tests, passed twice, see `run2_live_public_demo.log`). Opens https://www.simplifymoney.in/, clicks each of the 4 Kuber.AI prompt chips and checks the reply: gold order (Rs 485.44 + 3% GST Rs 14.56 = Rs 500, 7-day sale lock and "not regulated by SEBI" shown, Confirm & pay is never clicked), food spend breakdown adds up, tax regime difference is consistent, emergency-fund months are consistent, one chip active at a time. The page is a marketing illustration with sample data.
+2. `test_deep_think_qna.py` (5 tests, `run1_mock.log`). Toggle, ask, pick the correct option, wrong option flagged, empty input, default mode. **Passed on a local mock page only.** Deep Think Mode is an in-app feature (Play Store release notes) and is not on the public site, so it is not verified against the real product. Next step: port the page object to Appium and run it on a test account.
 
-## Honest limitations
-- The included run (`run1_mock.log`) is against a local MOCK page, not Kuber.ai. It proves the framework works, not that Kuber.ai passes.
-- Real Kuber.ai markup was not available to me, so default selectors are for the mock; set the env vars to match the real page (inspect with DevTools).
-- Deep Think availability may be in the mobile app only; if so, port the page object to Appium.
+## Also here
+`Simplify_Money_QA_TestCases.pdf`: risk-based test cases for buy, sell, gift and SIP (results left TBD, no bugs claimed), plus the live checks above. `make_pdf.py` regenerates it.
+
+## Limitations
+The buy/sell/gift/SIP flows were not executed with real money, so no defects are reported for them.
