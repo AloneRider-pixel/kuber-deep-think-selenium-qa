@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Mock Kuber Deep Think</title></head><body>
+<h1>Kuber.AI (MOCK for framework validation)</h1>
+<button id="deep-think-toggle" aria-pressed="false" data-testid="deep-think-toggle">Deep Think Mode</button>
+<div id="chat"></div>
+<input id="chat-input" data-testid="chat-input" placeholder="Ask Kuber.AI">
+<button id="send" data-testid="send">Send</button>
+<script>
+const toggle=document.getElementById('deep-think-toggle');
+toggle.onclick=()=>toggle.setAttribute('aria-pressed',toggle.getAttribute('aria-pressed')==='true'?'false':'true');
+document.getElementById('send').onclick=()=>{
+ const q=document.getElementById('chat-input').value.trim();
+ if(!q)return;
+ const chat=document.getElementById('chat');
+ const deep=toggle.getAttribute('aria-pressed')==='true';
+ chat.insertAdjacentHTML('beforeend','<div class="user-msg">'+q.replace(/</g,'&lt;')+'</div>');
+ setTimeout(()=>{
+  const opts='<div class="quiz" data-testid="quiz"><p class="quiz-q">Which is best for a 10-year goal?</p>'+
+   ['Keep all cash in savings','Diversified equity SIP','Buy one stock on a tip'].map((o,i)=>'<button class="quiz-opt" data-testid="quiz-option">'+o+'</button>').join('')+'</div>';
+  chat.insertAdjacentHTML('beforeend','<div class="bot-msg" data-testid="bot-msg">'+(deep?'<span class="thinking-steps">Thought through 3 steps</span> ':'')+'Answer to: '+q.replace(/</g,'&lt;')+opts+'</div>');
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.onclick=()=>{
+    b.parentElement.insertAdjacentHTML('beforeend','<div class="feedback" data-testid="feedback">'+(b.textContent.includes('Diversified')?'Correct':'Incorrect')+'</div>');});
+ },600);
+};
+</script></body></html>
