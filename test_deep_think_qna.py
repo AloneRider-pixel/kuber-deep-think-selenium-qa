@@ -1,4 +1,4 @@
-import logging, pytest
+import logging
 import config
 from pages import KuberChat
 log = logging.getLogger("kuber")
